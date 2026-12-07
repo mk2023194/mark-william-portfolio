@@ -170,3 +170,16 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background:rad
 
 /* Keep complete project cards visible on narrow screens. */
 @media(max-width:760px){.project-card.project-feature{height:auto}}
+
+
+/* Full-size photo viewer for the Zone Studio gallery. */
+.zone-services{scroll-margin-top:100px}
+.photography-lightbox-trigger{cursor:zoom-in}
+.photography-lightbox-trigger:focus-visible{outline:2px solid #d4af37;outline-offset:3px}
+.photo-lightbox[hidden]{display:none!important}
+.photo-lightbox{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:56px 24px 28px;background:rgba(0,0,0,.96);backdrop-filter:blur(8px)}
+.photo-lightbox-close{position:absolute;top:18px;right:24px;width:44px;height:44px;border:1px solid rgba(212,175,55,.7);border-radius:50%;background:#111;color:#f5d46d;font-size:30px;line-height:1;cursor:pointer}
+.photo-lightbox-figure{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;height:100%;margin:0}
+.photo-lightbox-figure img{display:block;max-width:min(92vw,1200px);max-height:calc(100vh - 125px);width:auto;height:auto;object-fit:contain;border:1px solid rgba(212,175,55,.25);box-shadow:0 12px 50px rgba(0,0,0,.65)}
+.photo-lightbox-figure figcaption{color:#e8cf80;font-size:11px;font-weight:700;letter-spacing:1.2px;text-align:center}
+@media(max-width:600px){.photo-lightbox{padding:60px 12px 20px}.photo-lightbox-close{top:10px;right:12px}.photo-lightbox-figure img{max-width:96vw;max-height:calc(100vh - 115px)}}
