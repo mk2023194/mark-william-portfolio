@@ -33,8 +33,10 @@ document.getElementById("year").textContent = new Date().getFullYear();
 document.querySelectorAll("[data-project]").forEach((card) => {
   card.addEventListener("click", () => {
     const project = card.dataset.project;
-    const email = document.querySelector(".footer-contact");
-    email.href = `mailto:mark.william@example.com?subject=${encodeURIComponent(`Enquiry about ${project}`)}`;
+    const businessEmail = document.querySelector('[data-contact-email="business"]');
+    if (businessEmail) {
+      businessEmail.href = `mailto:zonestudiophotography@gmail.com?subject=${encodeURIComponent(`Enquiry about ${project}`)}`;
+    }
   });
 });
 
