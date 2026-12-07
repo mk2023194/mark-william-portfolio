@@ -72,3 +72,47 @@ document.querySelectorAll('.zone-service-action[href="#photography"]').forEach((
     }
   });
 });
+
+// Open Zone Studio photographs in a centered, full-size viewer.
+const photoLightbox = document.getElementById("photoLightbox");
+const photoLightboxImage = document.getElementById("photoLightboxImage");
+const photoLightboxCaption = document.getElementById("photoLightboxCaption");
+const photoLightboxClose = document.getElementById("photoLightboxClose");
+let lastPhotoTrigger = null;
+
+function closePhotoLightbox() {
+  if (!photoLightbox || photoLightbox.hidden) return;
+  photoLightbox.hidden = true;
+  photoLightbox.setAttribute("aria-hidden", "true");
+  photoLightboxImage.src = "";
+  if (lastPhotoTrigger) lastPhotoTrigger.focus();
+}
+
+function openPhotoLightbox(trigger) {
+  if (!photoLightbox || !photoLightboxImage) return;
+  lastPhotoTrigger = trigger;
+  photoLightboxImage.src = trigger.currentSrc || trigger.src;
+  photoLightboxImage.alt = trigger.alt;
+  photoLightboxCaption.textContent = trigger.closest("figure")?.querySelector("figcaption")?.textContent || trigger.alt;
+  photoLightbox.hidden = false;
+  photoLightbox.setAttribute("aria-hidden", "false");
+  photoLightboxClose.focus();
+}
+
+document.querySelectorAll(".photography-lightbox-trigger").forEach((photo) => {
+  photo.addEventListener("click", () => openPhotoLightbox(photo));
+  photo.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openPhotoLightbox(photo);
+    }
+  });
+});
+
+photoLightboxClose?.addEventListener("click", closePhotoLightbox);
+photoLightbox?.addEventListener("click", (event) => {
+  if (event.target === photoLightbox) closePhotoLightbox();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closePhotoLightbox();
+});
