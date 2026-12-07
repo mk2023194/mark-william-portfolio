@@ -116,3 +116,37 @@ photoLightbox?.addEventListener("click", (event) => {
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") closePhotoLightbox();
 });
+
+
+// Submit portfolio enquiries to the Zone Studio business inbox.
+const contactForm = document.getElementById("contactForm");
+if (contactForm) {
+  const contactStatus = document.getElementById("contactFormStatus");
+  const contactSubmit = document.getElementById("contactSubmit");
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!contactForm.reportValidity()) return;
+    contactStatus.textContent = "Sending your message...";
+    contactStatus.className = "contact-form-status";
+    contactSubmit.disabled = true;
+    try {
+      const response = await fetch(contactForm.action, {
+        method: "POST",
+        body: new FormData(contactForm),
+        headers: { "Accept": "application/json" }
+      });
+      const result = await response.json();
+      if (!response.ok || result.success === "false" || result.success === false) {
+        throw new Error(result.message || "The message could not be sent.");
+      }
+      contactStatus.textContent = "Thank you! Your message has been sent successfully.";
+      contactStatus.classList.add("is-success");
+      contactForm.reset();
+    } catch (error) {
+      contactStatus.textContent = "Sorry, we couldn't send your message. Please email zonestudiophotography@gmail.com directly.";
+      contactStatus.classList.add("is-error");
+    } finally {
+      contactSubmit.disabled = false;
+    }
+  });
+}
