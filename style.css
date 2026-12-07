@@ -63,3 +63,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background:rad
 .hero-person{object-position:center 18%;object-fit:cover}
 .about-copy p{max-width:540px;line-height:1.62}
 @media(max-width:760px){.full-name{font-size:12px}.hero-tagline{font-size:12px}.hero h2{max-width:95%}.hero-description{max-width:95%;font-size:13px}}
+
+/* Education details in the About section */
+.education-highlight{display:flex;align-items:flex-start;gap:12px;max-width:540px;margin:16px 0 18px;padding:13px 15px;border:1px solid rgba(255,196,0,.28);border-radius:12px;background:linear-gradient(110deg,rgba(255,196,0,.09),rgba(255,255,255,.025))}
+.education-icon{font-size:24px;line-height:1.2}
+.education-highlight strong,.education-highlight span{display:block}
+.education-highlight strong{color:var(--gold);font-size:13px;margin-bottom:6px}
+.education-highlight div span{font-size:12px;line-height:1.6;color:#eee}
