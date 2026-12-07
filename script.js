@@ -50,13 +50,16 @@ function revealPhotography({ scroll = false } = {}) {
 }
 
 function syncPhotographyRoute() {
-  if (window.location.hash === "#photography") {
-    revealPhotography();
-  }
+  const gallery = document.getElementById("photography");
+  if (!gallery) return;
+  const shouldShow = window.location.hash === "#photography";
+  gallery.hidden = !shouldShow;
+  gallery.setAttribute("aria-hidden", String(!shouldShow));
 }
 
 window.addEventListener("DOMContentLoaded", syncPhotographyRoute);
 window.addEventListener("hashchange", syncPhotographyRoute);
+window.addEventListener("popstate", syncPhotographyRoute);
 syncPhotographyRoute();
 
 // Show the photography gallery only when a visitor selects Photography in Zone Studio.
