@@ -29,13 +29,22 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background:rad
 .about-copy p{max-width:430px;font-size:15px;line-height:1.48;color:#e1e1e1;margin:14px 0 12px}.small-button{padding:8px 19px;font-size:12px}
 .about-image-wrap{height:158px;overflow:hidden;border-radius:16px;transform:skewX(-7deg);border:1px solid rgba(255,196,0,.25);box-shadow:0 0 18px rgba(255,190,0,.08)}
 .about-image-wrap img{width:108%;height:100%;object-fit:cover;transform:skewX(7deg) scale(1.08)}
-.skills-section{padding:8px 4% 13px;border-top:1px solid rgba(255,196,0,.12);border-bottom:1px solid rgba(255,196,0,.12);display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center}
-.skills-section .section-heading h2{font-size:22px}.skills-section .section-heading>span{width:58px;margin-top:5px}
-.skills-list{display:grid;grid-template-columns:repeat(6,minmax(75px,1fr));gap:12px}
-.skill-card{height:76px;border:1px solid #333;border-radius:13px;background:linear-gradient(145deg,#141414,#090909);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;transition:.25s}
-.skill-card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 7px 18px rgba(255,196,0,.12)}
-.skill-logo{font-size:25px;font-weight:900;line-height:1}.skill-card span{font-size:12px;font-weight:600}
-.html-logo{color:#f16529}.css-logo{color:#268bdc}.js-logo{background:#f4d33e;color:#111;padding:3px 5px;font-size:19px}.react-logo{color:#55d9ff;font-size:32px}.python-logo{color:#62a6df}.github-logo{color:#fff;font-size:32px}
+.skills-section{padding:30px 4% 34px;border-top:1px solid rgba(255,196,0,.15);border-bottom:1px solid rgba(255,196,0,.15);display:grid;grid-template-columns:205px minmax(0,1fr);gap:28px;align-items:start}
+.skills-title h2{font-size:25px}.skills-title>span{width:58px;margin-top:6px}.skills-title p{max-width:190px;margin-top:15px;color:#aaa;font-size:12px;line-height:1.65}
+.skills-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.skill-group{min-width:0;padding:17px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:linear-gradient(145deg,rgba(25,25,25,.96),rgba(9,9,9,.96));transition:border-color .25s,transform .25s}
+.skill-group:hover{border-color:rgba(255,196,0,.65);transform:translateY(-3px)}
+.skill-group-heading{display:flex;align-items:flex-start;gap:11px;margin-bottom:15px}
+.skill-group-icon{flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:rgba(255,196,0,.12);color:var(--gold);font-size:22px}
+.skill-group-heading h3{font-size:14px;color:#fff;margin:1px 0 5px}.skill-group-heading p{font-size:11px;color:#999;line-height:1.5}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+.skill-tag{display:inline-flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid #343434;border-radius:8px;background:#111;color:#eee;font-size:11px;font-weight:600}
+.tag-mark{display:inline-grid;place-items:center;min-width:19px;height:19px;font-size:12px;font-weight:900}
+.html-mark{color:#f16529}.css-mark{color:#268bdc}.js-mark{background:#f4d33e;color:#111;padding:0 3px;border-radius:3px}.react-mark{color:#55d9ff;font-size:18px}.python-mark{color:#62a6df}.github-mark{color:#fff;font-size:17px}
+.text-tag{border-color:rgba(255,196,0,.22);background:rgba(255,196,0,.055);color:#f3e5bd}
+.skill-note{display:block;margin-top:12px;color:#b8a36c;font-size:10px;line-height:1.5}
+@media(max-width:760px){.skills-section{grid-template-columns:1fr;gap:18px;padding:24px 5%}.skills-title p{max-width:420px;margin-top:9px}.skills-groups{grid-template-columns:1fr 1fr;gap:10px}.skill-group{padding:13px}.skill-group-heading{gap:8px}.skill-group-heading h3{font-size:12px}.skill-group-heading p{font-size:10px}.skill-tag{font-size:10px;padding:6px 7px}}
+@media(max-width:460px){.skills-groups{grid-template-columns:1fr}.skill-group{padding:15px}.skill-group-heading h3{font-size:13px}}
 .projects-section{padding:13px 4% 16px}.projects-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.projects-heading .section-heading h2{font-size:22px}.projects-heading .section-heading>span{display:none}
 .view-all{color:var(--gold);text-decoration:none;font-size:13px;font-weight:700}.view-all span{font-size:19px;margin-left:3px}
 .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.project-card{height:100px;position:relative;overflow:hidden;border-radius:13px;border:1px solid rgba(255,196,0,.18);display:block;background:#111;transition:.25s}
