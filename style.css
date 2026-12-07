@@ -55,3 +55,11 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background:rad
 .skills-section{grid-template-columns:1fr;gap:12px;padding:13px 5%}.skills-list{grid-template-columns:repeat(3,1fr);gap:9px}.skill-card{height:76px}.project-grid{grid-template-columns:1fr;gap:11px}.project-card{height:145px}
 .projects-section{padding:14px 5%}.site-footer{flex-wrap:wrap;padding:13px 5%;gap:14px}.social-links{order:3;width:100%;justify-content:center}.copyright{font-size:10px}}
 @media(max-width:390px){.hire-button{padding:8px 10px}.hero h1{letter-spacing:-2px}.hero-actions{flex-direction:column;align-items:flex-start}.hero-art{top:190px;width:72%}.stats-grid{gap:7px}.stat-card small{font-size:11px}.copyright{width:100%;text-align:center}}
+/* Profile details update */
+.full-name{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.4px;margin-top:5px}
+.hero-tagline{color:var(--gold);font-weight:800;letter-spacing:1.3px;font-size:14px;margin-top:11px;text-transform:uppercase}
+.hero h2{max-width:620px;line-height:1.45}
+.hero-description{max-width:520px}
+.hero-person{object-position:center 18%;object-fit:cover}
+.about-copy p{max-width:540px;line-height:1.62}
+@media(max-width:760px){.full-name{font-size:12px}.hero-tagline{font-size:12px}.hero h2{max-width:95%}.hero-description{max-width:95%;font-size:13px}}
