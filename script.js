@@ -37,3 +37,16 @@ document.querySelectorAll("[data-project]").forEach((card) => {
     email.href = `mailto:mark.william@example.com?subject=${encodeURIComponent(`Enquiry about ${project}`)}`;
   });
 });
+
+// Show the photography gallery only when a visitor selects Photography in Zone Studio.
+document.querySelectorAll('.zone-service-action[href="#photography"]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    const gallery = document.getElementById('photography');
+    if (!gallery) return;
+    gallery.hidden = false;
+    gallery.setAttribute('aria-hidden', 'false');
+    history.replaceState(null, '', '#photography');
+    gallery.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
