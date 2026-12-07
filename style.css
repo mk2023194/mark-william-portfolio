@@ -99,6 +99,14 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background:rad
 .education-highlight div span{font-size:12px;line-height:1.6;color:#eee}
 
 
+/* Dedicated Photography portfolio section */
+.photography-section{position:relative;padding:46px 4% 42px;background:linear-gradient(180deg,#0b0b0b,#11100d);border-bottom:1px solid rgba(212,175,55,.24)}
+.photography-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;max-width:1100px;margin:0 auto 22px}
+.photography-heading .section-heading h2{color:#fff}
+.photography-heading>p{max-width:430px;color:#aaa;font-size:12px;line-height:1.7;text-align:right}
+.photography-gallery{margin-bottom:0}
+@media(max-width:760px){.photography-section{padding:34px 5% 30px}.photography-heading{align-items:flex-start;flex-direction:column;gap:8px}.photography-heading>p{text-align:left}}
+
 /* Zone Studio — distinct creative brand showcase */
 .zone-section{position:relative;overflow:hidden;padding:42px 4% 34px;border-top:1px solid rgba(212,175,55,.38);border-bottom:1px solid rgba(212,175,55,.28);background:radial-gradient(ellipse at 92% 4%,rgba(212,175,55,.12),transparent 34%),linear-gradient(145deg,#10100e,#080808 65%)}
 .zone-section:before{content:"";position:absolute;top:0;right:0;width:34%;height:2px;background:linear-gradient(90deg,transparent,#d4af37,transparent);opacity:.8}
