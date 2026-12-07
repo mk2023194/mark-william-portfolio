@@ -1,0 +1,39 @@
+const menuToggle = document.getElementById("menuToggle");
+const navigation = document.getElementById("navigation");
+const navLinks = document.querySelectorAll(".nav-link");
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = navigation.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+});
+
+navLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    navLinks.forEach((item) => item.classList.remove("active"));
+    link.classList.add("active");
+    navigation.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+const sections = document.querySelectorAll("main section[id], footer[id]");
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    navLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+    });
+  });
+}, { rootMargin: "-35% 0px -55% 0px" });
+sections.forEach((section) => observer.observe(section));
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+document.querySelectorAll("[data-project]").forEach((card) => {
+  card.addEventListener("click", () => {
+    const project = card.dataset.project;
+    const email = document.querySelector(".footer-contact");
+    email.href = `mailto:mark.william@example.com?subject=${encodeURIComponent(`Enquiry about ${project}`)}`;
+  });
+});
