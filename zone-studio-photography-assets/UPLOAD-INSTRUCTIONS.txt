@@ -1,0 +1,4 @@
+Zone Studio Photography Assets
+
+Upload the included assets/photography folder into the root of your GitHub repository: mk2023194/mark-william-portfolio.
+Keep the folder names and filenames exactly as supplied. The portfolio HTML already references these five paths.
