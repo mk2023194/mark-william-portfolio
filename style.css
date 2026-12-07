@@ -97,3 +97,46 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background:rad
 .education-highlight strong,.education-highlight span{display:block}
 .education-highlight strong{color:var(--gold);font-size:13px;margin-bottom:6px}
 .education-highlight div span{font-size:12px;line-height:1.6;color:#eee}
+
+
+/* Zone Studio — distinct creative brand showcase */
+.zone-section{position:relative;overflow:hidden;padding:42px 4% 34px;border-top:1px solid rgba(212,175,55,.38);border-bottom:1px solid rgba(212,175,55,.28);background:radial-gradient(ellipse at 92% 4%,rgba(212,175,55,.12),transparent 34%),linear-gradient(145deg,#10100e,#080808 65%)}
+.zone-section:before{content:"";position:absolute;top:0;right:0;width:34%;height:2px;background:linear-gradient(90deg,transparent,#d4af37,transparent);opacity:.8}
+.zone-brand-panel{max-width:850px;margin:0 auto 28px;text-align:center}
+.zone-brand-kicker{display:flex;align-items:center;justify-content:center;gap:10px;color:#c9ad61;font-size:10px;font-weight:800;letter-spacing:2.2px}
+.zone-brand-kicker span{width:27px;height:1px;background:#d4af37}
+.zone-wordmark{margin:13px 0 9px;color:#f7f4ec;font-size:clamp(31px,5vw,52px);font-weight:900;letter-spacing:5px}
+.zone-wordmark span{color:#d4af37}
+.zone-brand-panel h2{font-size:clamp(22px,3.5vw,34px);line-height:1.25;color:#fff;letter-spacing:-.7px}
+.zone-brand-panel h2 em{color:#d4af37;font-style:normal}
+.zone-intro{max-width:680px;margin:15px auto 21px;color:#c1bdb2;font-size:13px;line-height:1.8}
+.zone-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:0 auto 22px}
+.zone-meta div{min-width:175px;padding:11px 15px;border:1px solid rgba(212,175,55,.22);border-radius:9px;background:rgba(255,255,255,.025)}
+.zone-meta small,.zone-meta strong{display:block}
+.zone-meta small{margin-bottom:5px;color:#c9ad61;font-size:9px;letter-spacing:1.2px;font-weight:800}
+.zone-meta strong{color:#eee;font-size:11px;font-weight:600}
+.zone-contact-button{display:inline-flex;align-items:center;gap:12px;padding:11px 19px;border-radius:30px;background:linear-gradient(110deg,#e8c65c,#b88b23);color:#100e08;text-decoration:none;font-size:12px;font-weight:800;box-shadow:0 7px 22px rgba(212,175,55,.15);transition:transform .2s,box-shadow .2s}
+.zone-contact-button:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(212,175,55,.25)}
+.zone-gallery{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:190px;gap:12px;margin:0 auto 32px;max-width:1100px}
+.zone-gallery figure{position:relative;overflow:hidden;margin:0;border:1px solid rgba(212,175,55,.22);border-radius:12px;background:#171717}
+.zone-gallery figure:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.zone-gallery img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .45s;filter:saturate(.78)}
+.zone-gallery figure:hover img{transform:scale(1.06)}
+.zone-gallery figcaption{position:absolute;z-index:1;left:13px;bottom:12px;color:#f1d47b;font-size:9px;font-weight:800;letter-spacing:1px}
+.zone-services-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}
+.zone-services-heading h3{font-size:23px;color:#fff}
+.zone-services-heading .section-heading>span{width:55px;margin-top:6px}
+.zone-services-heading>p{max-width:380px;color:#aaa;font-size:11px;line-height:1.6;text-align:right}
+.zone-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.zone-service{display:flex;align-items:flex-start;gap:12px;min-height:105px;padding:15px;border:1px solid rgba(212,175,55,.2);border-radius:10px;background:linear-gradient(145deg,rgba(30,28,22,.8),rgba(12,12,11,.9));transition:border-color .2s,transform .2s}
+.zone-service:hover{border-color:#d4af37;transform:translateY(-3px)}
+.zone-service>span{color:#d4af37;font-size:11px;font-weight:900;letter-spacing:1px}
+.zone-service h4{margin:0 0 6px;color:#f5f1e7;font-size:12px}
+.zone-service p{color:#aaa;font-size:10px;line-height:1.6}
+.zone-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:25px;padding:19px 21px;border:1px solid rgba(212,175,55,.28);border-radius:12px;background:linear-gradient(100deg,rgba(212,175,55,.11),rgba(255,255,255,.02))}
+.zone-bottom small{color:#c9ad61;font-size:9px;font-weight:800;letter-spacing:1.3px}
+.zone-bottom h3{margin-top:5px;color:#fff;font-size:18px}
+.zone-bottom>a{flex-shrink:0;color:#e6c65f;text-decoration:none;font-size:11px;font-weight:800}
+.zone-bottom>a span{margin-left:5px;font-size:15px}
+@media(max-width:760px){.zone-section{padding:31px 5% 25px}.zone-meta{gap:8px}.zone-meta div{flex:1 1 145px}.zone-gallery{grid-template-columns:1fr 1fr;grid-template-rows:160px 130px;gap:9px}.zone-gallery-main{grid-column:1/-1}.zone-services-heading{align-items:flex-start;flex-direction:column;gap:7px}.zone-services-heading>p{text-align:left}.zone-services{grid-template-columns:1fr 1fr}.zone-bottom{align-items:flex-start;flex-direction:column}}
+@media(max-width:440px){.zone-wordmark{letter-spacing:3px}.zone-gallery{grid-template-rows:145px 110px}.zone-services{grid-template-columns:1fr}.zone-service{min-height:0}.zone-bottom h3{font-size:16px}}
