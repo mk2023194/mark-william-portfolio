@@ -40,15 +40,32 @@ document.querySelectorAll("[data-project]").forEach((card) => {
   });
 });
 
+// Keep direct links and browser history in sync with the Photography gallery.
+function revealPhotography({ scroll = false } = {}) {
+  const gallery = document.getElementById("photography");
+  if (!gallery) return;
+  gallery.hidden = false;
+  gallery.setAttribute("aria-hidden", "false");
+  if (scroll) gallery.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function syncPhotographyRoute() {
+  if (window.location.hash === "#photography") {
+    revealPhotography();
+  }
+}
+
+window.addEventListener("DOMContentLoaded", syncPhotographyRoute);
+window.addEventListener("hashchange", syncPhotographyRoute);
+syncPhotographyRoute();
+
 // Show the photography gallery only when a visitor selects Photography in Zone Studio.
 document.querySelectorAll('.zone-service-action[href="#photography"]').forEach((link) => {
-  link.addEventListener('click', (event) => {
+  link.addEventListener("click", (event) => {
     event.preventDefault();
-    const gallery = document.getElementById('photography');
-    if (!gallery) return;
-    gallery.hidden = false;
-    gallery.setAttribute('aria-hidden', 'false');
-    history.replaceState(null, '', '#photography');
-    gallery.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    revealPhotography({ scroll: true });
+    if (window.location.hash !== "#photography") {
+      history.pushState(null, "", "#photography");
+    }
   });
 });
