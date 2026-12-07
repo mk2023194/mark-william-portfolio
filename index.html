@@ -86,7 +86,30 @@
       <figure class="photo-lightbox-figure"><img id="photoLightboxImage" src="" alt=""><figcaption id="photoLightboxCaption"></figcaption></figure>
     </div>
   </main>
-  <footer class="site-footer" id="contact">
+
+    <section class="contact-section" id="contact">
+      <div class="contact-heading">
+        <div class="section-heading"><h2>Let's Work Together</h2><span></span></div>
+        <p>Have a project, collaboration or opportunity in mind? Send me a message and I'll get back to you.</p>
+      </div>
+      <form class="contact-form" id="contactForm" action="https://formsubmit.co/ajax/zonestudiophotography@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New portfolio enquiry — Mark William">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" class="contact-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="contact-form-grid">
+          <label>Your name<input type="text" name="name" placeholder="Enter your name" autocomplete="name" required maxlength="100"></label>
+          <label>Email address<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required maxlength="160"></label>
+        </div>
+        <label>Subject<input type="text" name="subject" placeholder="What would you like to discuss?" required maxlength="150"></label>
+        <label>Your message<textarea name="message" rows="6" placeholder="Tell me a little about your project or enquiry..." required maxlength="5000"></textarea></label>
+        <div class="contact-form-footer">
+          <button class="button button-gold" type="submit" id="contactSubmit">Send Message <span>→</span></button>
+          <p class="contact-form-status" id="contactFormStatus" role="status" aria-live="polite"></p>
+        </div>
+        <p class="contact-form-note">Your message will be sent to Zone Studio's business inbox.</p>
+      </form>
+    </section>
+  <footer class="site-footer">
     <div class="footer-contact">
       <span class="footer-mail">✉</span>
       <span class="footer-contact-details">
