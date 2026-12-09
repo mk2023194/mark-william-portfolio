@@ -1,22 +1,55 @@
-# Mark William Portfolio
+# Mark William Hakim Adolfo — Personal Portfolio
 
-A responsive personal portfolio built with separate HTML, CSS and JavaScript files. The visual direction follows the supplied black-and-neon-gold reference.
+Official portfolio of **Mark William Hakim Adolfo**, a full-stack developer, Cybersecurity master's student at Sharda University, creative designer, photographer and entrepreneur.
 
-## Files
-- `index.html` — page structure and content
-- `style.css` — neon-gold styling and responsive layout
-- `script.js` — mobile navigation and interactive behavior
-- `assets/favicon.svg` — MW browser icon
-- `.nojekyll` — tells GitHub Pages to serve the site as-is
+🌐 **Live portfolio:** https://mark-william-portfolio.mw872567.workers.dev/
+
+## About
+
+This website brings together Mark's technology work, creative practice and entrepreneurial projects. It highlights his background, skills, selected projects, Zone Studio creative services and contact information.
+
+## Featured projects
+
+- **South Sudan Students Connect (SSSC):** A student-focused initiative connecting South Sudanese students with educational information, opportunities and a wider community.
+  - Website: https://sssc-public-website.onrender.com/
+  - Source code: https://github.com/mk2023194/sssc-website
+- **Zone Studio:** A creative production brand offering photography, videography, cinematography, design and media services.
+
+## Skills and interests
+
+- **Development & Technology:** HTML, CSS, JavaScript, Python, React, Git and GitHub.
+- **Cybersecurity & IT:** Cybersecurity studies, computer science and digital technology.
+- **Creative & Media:** Photography, creative design and visual storytelling.
+- **Entrepreneurship:** Brand development, creative direction and venture building.
+
+## Built with
+
+- HTML5
+- CSS3
+- JavaScript
+
+## Website features
+
+- Responsive layout for desktop and mobile screens
+- About, skills and featured project sections
+- Zone Studio services and media portfolio
+- Contact form
+- Search metadata and Person structured data
 
 ## Run locally
-Open `index.html` in a browser, or use the VS Code Live Server extension.
 
-## Publish with GitHub Pages
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, select **Deploy from a branch**.
-3. Choose branch **main** and folder **/(root)**, then Save.
-4. Wait for the Pages deployment and open the URL shown in Settings → Pages.
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/mk2023194/mark-william-portfolio.git
+   ```
+2. Open the project folder.
+3. Open `index.html` in a browser, or use the VS Code Live Server extension.
 
-## Before launch
-Replace the placeholder email address, telephone number and generic social URLs with your real contact details. Verify the experience, client, project and award figures before publishing. The sample project cards and remote Unsplash photos are placeholders until replaced with your own portfolio work.
+## Connect
+
+- **LinkedIn:** https://www.linkedin.com/in/mark-william-3110733a3
+- **Portfolio:** https://mark-william-portfolio.mw872567.workers.dev/
+
+---
+
+© Mark William Hakim Adolfo. All rights reserved.
