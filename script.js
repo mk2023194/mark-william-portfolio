@@ -230,3 +230,34 @@ shareNative?.addEventListener("click", async () => {
     if (error.name !== "AbortError") shareStatus.textContent = "Sharing could not be completed. Please try another option.";
   }
 });
+
+const downloadPortfolioQR = document.getElementById("downloadPortfolioQR");
+const portfolioQrImage = document.getElementById("portfolioQrImage");
+downloadPortfolioQR?.addEventListener("click", async () => {
+  const qrUrl = portfolioQrImage?.src;
+  if (!qrUrl) {
+    if (shareStatus) shareStatus.textContent = "The QR code is not available yet. Please try again.";
+    return;
+  }
+  downloadPortfolioQR.disabled = true;
+  downloadPortfolioQR.textContent = "Preparing QR Code...";
+  try {
+    const response = await fetch(qrUrl, { mode: "cors" });
+    if (!response.ok) throw new Error("QR image could not be downloaded");
+    const blob = await response.blob();
+    const objectUrl = URL.createObjectURL(blob);
+    const downloadLink = document.createElement("a");
+    downloadLink.href = objectUrl;
+    downloadLink.download = "Mark-William-Portfolio-QR.png";
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    downloadLink.remove();
+    URL.revokeObjectURL(objectUrl);
+    if (shareStatus) shareStatus.textContent = "Your portfolio QR code has been downloaded.";
+  } catch (error) {
+    if (shareStatus) shareStatus.textContent = "Automatic download was blocked. Open the high-resolution QR code above, then right-click and choose Save image as.";
+  } finally {
+    downloadPortfolioQR.disabled = false;
+    downloadPortfolioQR.textContent = "Download QR Code";
+  }
+});
