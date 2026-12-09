@@ -191,10 +191,32 @@ document.addEventListener("keydown", (event) => {
 });
 shareCopy?.addEventListener("click", async () => {
   try {
-    await navigator.clipboard.writeText(shareUrl);
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(shareUrl);
+    } else {
+      throw new Error("Clipboard API unavailable");
+    }
     shareStatus.textContent = "Portfolio link copied. Paste it anywhere to share.";
   } catch (error) {
-    shareStatus.textContent = "Copy is unavailable. Please copy the portfolio address from your browser bar.";
+    // Fallback for browsers that block the Clipboard API or its permissions.
+    const temporaryInput = document.createElement("textarea");
+    temporaryInput.value = shareUrl;
+    temporaryInput.setAttribute("readonly", "");
+    temporaryInput.style.position = "fixed";
+    temporaryInput.style.opacity = "0";
+    document.body.appendChild(temporaryInput);
+    temporaryInput.select();
+    temporaryInput.setSelectionRange(0, temporaryInput.value.length);
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch (fallbackError) {
+      copied = false;
+    }
+    temporaryInput.remove();
+    shareStatus.textContent = copied
+      ? "Portfolio link copied. Paste it anywhere to share."
+      : "Automatic copy was blocked. Please select and copy this link: " + shareUrl;
   }
 });
 shareNative?.addEventListener("click", async () => {
