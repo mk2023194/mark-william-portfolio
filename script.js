@@ -116,7 +116,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 
-// Submit portfolio enquiries to the Zone Studio business inbox.
+// Submit portfolio enquiries to the Zone Studio business inbox using Web3Forms.
 const contactForm = document.getElementById("contactForm");
 if (contactForm) {
   const contactStatus = document.getElementById("contactFormStatus");
@@ -131,29 +131,29 @@ if (contactForm) {
     contactSubmit.disabled = true;
 
     try {
-      const response = await fetch(contactForm.action, {
+      const formData = new FormData(contactForm);
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "Accept": "application/json"
         },
-        body: JSON.stringify(Object.fromEntries(new FormData(contactForm).entries()))
+        body: JSON.stringify(Object.fromEntries(formData.entries()))
       });
-
       const result = await response.json();
+      const success = result.success === true || result.body?.success === true;
 
-      // FormSubmit can return HTTP 200 for rejected submissions.
-      if (!response.ok || String(result.success).toLowerCase() !== "true") {
-        const serviceMessage = result.message || result.error || "The email service rejected this submission.";
-        throw new Error(typeof serviceMessage === "string" ? serviceMessage : JSON.stringify(serviceMessage));
+      if (!response.ok || !success) {
+        const reason = result.message || result.body?.message || result.error || "The email service could not accept this submission.";
+        throw new Error(reason);
       }
 
-      contactStatus.textContent = result.message || "Thank you! Your message has been sent successfully.";
+      contactStatus.textContent = result.message || result.body?.message || "Thank you! Your message has been sent successfully.";
       contactStatus.classList.add("is-success");
       contactForm.reset();
     } catch (error) {
       console.error("Portfolio contact form submission failed:", error);
-      const reason = error && error.message ? error.message : "A network or browser connection problem prevented the request.";
+      const reason = error && error.message ? error.message : "A network or connection problem prevented the request.";
       contactStatus.textContent = `Sorry, we couldn't send your message. ${reason} Please email zonestudiophotography@gmail.com directly.`;
       contactStatus.classList.add("is-error");
     } finally {
