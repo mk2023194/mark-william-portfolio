@@ -121,6 +121,7 @@ const contactForm = document.getElementById("contactForm");
 if (contactForm) {
   const contactStatus = document.getElementById("contactFormStatus");
   const contactSubmit = document.getElementById("contactSubmit");
+
   contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!contactForm.reportValidity()) return;
@@ -130,34 +131,30 @@ if (contactForm) {
     contactSubmit.disabled = true;
 
     try {
-      const formData = Object.fromEntries(new FormData(contactForm).entries());
       const response = await fetch(contactForm.action, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "Accept": "application/json"
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(Object.fromEntries(new FormData(contactForm).entries()))
       });
 
-      let result;
-      try {
-        result = await response.json();
-      } catch {
-        throw new Error("The form service returned an unexpected response. Please try again.");
+      const result = await response.json();
+
+      // FormSubmit can return HTTP 200 for rejected submissions.
+      if (!response.ok || String(result.success).toLowerCase() !== "true") {
+        const serviceMessage = result.message || result.error || "The email service rejected this submission.";
+        throw new Error(typeof serviceMessage === "string" ? serviceMessage : JSON.stringify(serviceMessage));
       }
 
-      // FormSubmit may return HTTP 200 even when it rejects a submission.
-      if (!response.ok || result.success === "false" || result.success === false || result.success !== "true" && result.success !== true) {
-        throw new Error(result.message || "The form service could not accept your message.");
-      }
-
-      contactStatus.textContent = "Thank you! Your message has been sent successfully.";
+      contactStatus.textContent = result.message || "Thank you! Your message has been sent successfully.";
       contactStatus.classList.add("is-success");
       contactForm.reset();
     } catch (error) {
-      const reason = error && error.message ? error.message : "A connection problem prevented the message from being sent.";
-      contactStatus.textContent = `We couldn't send your message. ${reason} You can also email zonestudiophotography@gmail.com directly.`;
+      console.error("Portfolio contact form submission failed:", error);
+      const reason = error && error.message ? error.message : "A network or browser connection problem prevented the request.";
+      contactStatus.textContent = `Sorry, we couldn't send your message. ${reason} Please email zonestudiophotography@gmail.com directly.`;
       contactStatus.classList.add("is-error");
     } finally {
       contactSubmit.disabled = false;
