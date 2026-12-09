@@ -333,3 +333,22 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .about-vision{padding:13px 16px;border-left:3px solid var(--gold);background:rgba(255,196,0,.055);color:#ddd;font-size:13px;line-height:1.7;margin:0 0 16px}
 .about-vision strong{color:#f3d36d}
 @media(max-width:760px){.about-section{padding:28px 5%}.about-intro{grid-template-columns:1fr;gap:18px}.about-image-wrap{height:190px;order:-1}.about-highlights{grid-template-columns:1fr;gap:10px}.about-highlight{padding:14px}.about-copy p{max-width:none}.about-copy p.about-lead{font-size:15px}}
+
+
+/* Profile sharing panel and QR code */
+.share-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.84);backdrop-filter:blur(9px)}
+.share-modal[hidden]{display:none}
+.share-panel{position:relative;width:min(100%,460px);max-height:90vh;overflow:auto;padding:30px;border:1px solid rgba(255,196,0,.55);border-radius:20px;background:linear-gradient(145deg,#17140a,#080808 65%);box-shadow:0 18px 70px rgba(0,0,0,.65);text-align:center}
+.share-close{position:absolute;top:12px;right:15px;width:38px;height:38px;border:1px solid rgba(255,196,0,.35);border-radius:50%;background:#111;color:#f5ca3d;font-size:25px;cursor:pointer}
+.share-kicker{margin-bottom:7px;color:#e9bd34;font-size:10px;font-weight:800;letter-spacing:2px}
+.share-panel h2{color:#fff;font-size:25px}
+.share-description{margin:9px auto 18px;color:#bdb7a8;font-size:13px;line-height:1.6}
+.share-qr-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 auto 19px}
+.share-qr-wrap img{width:190px;height:190px;padding:8px;border-radius:12px;background:#fff;object-fit:contain}
+.share-qr-wrap span{color:#f0d98b;font-size:12px;font-weight:600}
+.share-qr-wrap a{color:#d9b84d;font-size:11px;text-decoration:underline}
+.share-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.share-action{min-height:44px;display:flex;align-items:center;justify-content:center;padding:10px 12px;border:1px solid rgba(255,196,0,.45);border-radius:10px;background:#111;color:#f6e6b3;font:600 12px Inter,Arial,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.share-copy{background:linear-gradient(110deg,#ffcf24,#e9a600);color:#090909;border-color:#ffcf24}
+.share-status{min-height:18px;margin-top:12px;color:#e9cf78;font-size:11px;line-height:1.5}
+@media(max-width:460px){.share-panel{padding:27px 18px 20px}.share-actions{grid-template-columns:1fr}.share-qr-wrap img{width:175px;height:175px}}
