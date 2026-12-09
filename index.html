@@ -59,7 +59,7 @@
   <main>
     <section class="hero" id="home">
       <div class="hero-copy"><p class="eyebrow">Hello, I'm</p><h1>Mark <span>William</span></h1><p class="full-name">Mark William Hakim Adolfo</p><h2>Full-Stack Developer · Creative Designer · Photographer · Entrepreneur</h2><p class="hero-description">I build modern digital experiences and create meaningful visual stories through technology, design and photography. I am the founder of Zone Studio and South Sudan Students Connect, bringing creative ideas and practical solutions to life.</p><p class="hero-tagline">Building Digital Experiences. Creating Visual Stories.</p>
-        <div class="hero-actions"><a class="button button-gold" href="#projects">View My Projects <span>→</span></a><a class="button button-outline" href="assets/Mark_William_Hakim_Adolfo_CV.pdf" download>Download CV <span>↓</span></a><a class="button button-outline" href="#contact"><span class="mail-icon">✉</span> Contact Me</a></div>
+        <div class="hero-actions"><a class="button button-gold" href="#projects">View My Projects <span>→</span></a><a class="button button-outline" href="assets/Mark_William_Hakim_Adolfo_CV.pdf" download>Download CV <span>↓</span></a><a class="button button-outline" href="#contact"><span class="mail-icon">✉</span> Contact Me</a><button class="button button-outline" type="button" id="openShareProfile">Share My Profile</button></div>
       </div>
       <div class="hero-art" aria-label="Portfolio portrait"><div class="gold-beam beam-one"></div><div class="gold-beam beam-two"></div><div class="hero-glow"></div>
         <img src="assets/mark-william-graduation.jpg.png" alt="Mark William Hakim Adolfo in his graduation gown" class="hero-person">
@@ -147,6 +147,16 @@
     <div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true" hidden>
       <button class="photo-lightbox-close" id="photoLightboxClose" type="button" aria-label="Close photo viewer">×</button>
       <figure class="photo-lightbox-figure"><img id="photoLightboxImage" src="" alt=""><figcaption id="photoLightboxCaption"></figcaption></figure>
+    </div>
+    <div class="share-modal" id="shareProfile" role="dialog" aria-modal="true" aria-labelledby="shareProfileTitle" hidden>
+      <div class="share-panel">
+        <button class="share-close" id="closeShareProfile" type="button" aria-label="Close">×</button>
+        <p class="share-kicker">PASS IT ON</p><h2 id="shareProfileTitle">Share My Profile</h2>
+        <p class="share-description">Share my portfolio with a friend, client or recruiter.</p>
+        <div class="share-qr-wrap"><img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https%3A%2F%2Fmark-william-portfolio.mw872567.workers.dev%2F" alt="QR code for Mark William's portfolio"><span>Scan to open my portfolio</span><a target="_blank" rel="noopener noreferrer" href="https://api.qrserver.com/v1/create-qr-code/?size=600x600&data=https%3A%2F%2Fmark-william-portfolio.mw872567.workers.dev%2F">Open high-resolution QR code</a></div>
+        <div class="share-actions"><button class="share-action share-copy" id="copyProfileLink" type="button">Copy Profile Link</button><a class="share-action" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=Explore%20my%20portfolio%3A%20https%3A%2F%2Fmark-william-portfolio.mw872567.workers.dev%2F">WhatsApp</a><a class="share-action" href="mailto:?subject=Mark%20William%20%E2%80%94%20Portfolio&body=https%3A%2F%2Fmark-william-portfolio.mw872567.workers.dev%2F">Email</a><button class="share-action" id="nativeShareProfile" type="button">More Options</button></div>
+        <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
+      </div>
     </div>
   </main>
 
