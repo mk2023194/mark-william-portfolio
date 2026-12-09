@@ -161,3 +161,49 @@ if (contactForm) {
     }
   });
 }
+
+
+// Portfolio sharing controls.
+const shareModal = document.getElementById("shareProfile");
+const shareOpen = document.getElementById("openShareProfile");
+const shareClose = document.getElementById("closeShareProfile");
+const shareCopy = document.getElementById("copyProfileLink");
+const shareNative = document.getElementById("nativeShareProfile");
+const shareStatus = document.getElementById("shareStatus");
+const shareUrl = "https://mark-william-portfolio.mw872567.workers.dev/";
+
+function closeShareDialog() {
+  if (!shareModal) return;
+  shareModal.hidden = true;
+  shareOpen?.focus();
+}
+shareOpen?.addEventListener("click", () => {
+  shareModal.hidden = false;
+  shareClose?.focus();
+});
+shareClose?.addEventListener("click", closeShareDialog);
+shareModal?.addEventListener("click", (event) => {
+  if (event.target === shareModal) closeShareDialog();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && shareModal && !shareModal.hidden) closeShareDialog();
+});
+shareCopy?.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+    shareStatus.textContent = "Portfolio link copied. Paste it anywhere to share.";
+  } catch (error) {
+    shareStatus.textContent = "Copy is unavailable. Please copy the portfolio address from your browser bar.";
+  }
+});
+shareNative?.addEventListener("click", async () => {
+  if (!navigator.share) {
+    shareStatus.textContent = "Your browser does not support the share menu. Use WhatsApp, email or Copy Profile Link.";
+    return;
+  }
+  try {
+    await navigator.share({ title: "Mark William Hakim Adolfo — Portfolio", text: "Explore my professional portfolio.", url: shareUrl });
+  } catch (error) {
+    if (error.name !== "AbortError") shareStatus.textContent = "Sharing could not be completed. Please try another option.";
+  }
+});
