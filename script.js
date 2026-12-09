@@ -124,24 +124,40 @@ if (contactForm) {
   contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!contactForm.reportValidity()) return;
+
     contactStatus.textContent = "Sending your message...";
     contactStatus.className = "contact-form-status";
     contactSubmit.disabled = true;
+
     try {
+      const formData = Object.fromEntries(new FormData(contactForm).entries());
       const response = await fetch(contactForm.action, {
         method: "POST",
-        body: new FormData(contactForm),
-        headers: { "Accept": "application/json" }
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(formData)
       });
-      const result = await response.json();
-      if (!response.ok || result.success === "false" || result.success === false) {
-        throw new Error(result.message || "The message could not be sent.");
+
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error("The form service returned an unexpected response. Please try again.");
       }
+
+      // FormSubmit may return HTTP 200 even when it rejects a submission.
+      if (!response.ok || result.success === "false" || result.success === false || result.success !== "true" && result.success !== true) {
+        throw new Error(result.message || "The form service could not accept your message.");
+      }
+
       contactStatus.textContent = "Thank you! Your message has been sent successfully.";
       contactStatus.classList.add("is-success");
       contactForm.reset();
     } catch (error) {
-      contactStatus.textContent = "Sorry, we couldn't send your message. Please email zonestudiophotography@gmail.com directly.";
+      const reason = error && error.message ? error.message : "A connection problem prevented the message from being sent.";
+      contactStatus.textContent = `We couldn't send your message. ${reason} You can also email zonestudiophotography@gmail.com directly.`;
       contactStatus.classList.add("is-error");
     } finally {
       contactSubmit.disabled = false;
