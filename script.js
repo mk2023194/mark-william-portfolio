@@ -28,7 +28,8 @@ const observer = new IntersectionObserver((entries) => {
 }, { rootMargin: "-35% 0px -55% 0px" });
 sections.forEach((section) => observer.observe(section));
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const yearElement = document.getElementById("year");
+if (yearElement) yearElement.textContent = new Date().getFullYear();
 
 document.querySelectorAll("[data-project]").forEach((card) => {
   card.addEventListener("click", () => {
