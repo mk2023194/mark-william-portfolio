@@ -40,36 +40,34 @@ document.querySelectorAll("[data-project]").forEach((card) => {
   });
 });
 
-// Keep direct links and browser history in sync with the Photography gallery.
-function revealPhotography({ scroll = false } = {}) {
-  const gallery = document.getElementById("photography");
-  if (!gallery) return;
-  gallery.hidden = false;
-  gallery.setAttribute("aria-hidden", "false");
-  if (scroll) gallery.scrollIntoView({ behavior: "smooth", block: "start" });
+// Keep Zone Studio service galleries in sync with direct links and browser history.
+const zoneGalleries = ["photography", "videography"];
+function syncZoneGalleryRoute() {
+  zoneGalleries.forEach((id) => {
+    const gallery = document.getElementById(id);
+    if (!gallery) return;
+    const shouldShow = window.location.hash === `#${id}`;
+    gallery.hidden = !shouldShow;
+    gallery.setAttribute("aria-hidden", String(!shouldShow));
+  });
 }
+window.addEventListener("DOMContentLoaded", syncZoneGalleryRoute);
+window.addEventListener("hashchange", syncZoneGalleryRoute);
+window.addEventListener("popstate", syncZoneGalleryRoute);
+syncZoneGalleryRoute();
 
-function syncPhotographyRoute() {
-  const gallery = document.getElementById("photography");
-  if (!gallery) return;
-  const shouldShow = window.location.hash === "#photography";
-  gallery.hidden = !shouldShow;
-  gallery.setAttribute("aria-hidden", String(!shouldShow));
-}
-
-window.addEventListener("DOMContentLoaded", syncPhotographyRoute);
-window.addEventListener("hashchange", syncPhotographyRoute);
-window.addEventListener("popstate", syncPhotographyRoute);
-syncPhotographyRoute();
-
-// Show the photography gallery only when a visitor selects Photography in Zone Studio.
-document.querySelectorAll('.zone-service-action[href="#photography"]').forEach((link) => {
+// Reveal the selected Zone Studio service gallery.
+document.querySelectorAll('.zone-service-action[href="#photography"], .zone-service-action[href="#videography"]').forEach((link) => {
   link.addEventListener("click", (event) => {
     event.preventDefault();
-    revealPhotography({ scroll: true });
-    if (window.location.hash !== "#photography") {
-      history.pushState(null, "", "#photography");
+    const target = link.getAttribute("href");
+    const gallery = document.querySelector(target);
+    if (gallery) {
+      gallery.hidden = false;
+      gallery.setAttribute("aria-hidden", "false");
+      gallery.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+    if (window.location.hash !== target) history.pushState(null, "", target);
   });
 });
 
