@@ -35,7 +35,7 @@ document.querySelectorAll("[data-project]").forEach((card) => {
     const project = card.dataset.project;
     const businessEmail = document.querySelector('[data-contact-email="business"]');
     if (businessEmail) {
-      businessEmail.href = `mailto:zonestudiophotography@gmail.com?subject=${encodeURIComponent(`Enquiry about ${project}`)}`;
+      businessEmail.href = `mailto:zonestudiophotographey@gmail.com?subject=${encodeURIComponent(`Enquiry about ${project}`)}`;
     }
   });
 });
@@ -154,7 +154,7 @@ if (contactForm) {
     } catch (error) {
       console.error("Portfolio contact form submission failed:", error);
       const reason = error && error.message ? error.message : "A network or connection problem prevented the request.";
-      contactStatus.textContent = `Sorry, we couldn't send your message. ${reason} Please email zonestudiophotography@gmail.com directly.`;
+      contactStatus.textContent = `Sorry, we couldn't send your message. ${reason} Please email zonestudiophotographey@gmail.com directly.`;
       contactStatus.classList.add("is-error");
     } finally {
       contactSubmit.disabled = false;
