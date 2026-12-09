@@ -41,7 +41,7 @@ document.querySelectorAll("[data-project]").forEach((card) => {
 });
 
 // Keep Zone Studio service galleries in sync with direct links and browser history.
-const zoneGalleries = ["photography", "videography"];
+const zoneGalleries = ["photography", "videography", "music-production"];
 function syncZoneGalleryRoute() {
   zoneGalleries.forEach((id) => {
     const gallery = document.getElementById(id);
@@ -57,7 +57,7 @@ window.addEventListener("popstate", syncZoneGalleryRoute);
 syncZoneGalleryRoute();
 
 // Reveal the selected Zone Studio service gallery.
-document.querySelectorAll('.zone-service-action[href="#photography"], .zone-service-action[href="#videography"]').forEach((link) => {
+document.querySelectorAll('.zone-service-action[href="#photography"], .zone-service-action[href="#videography"], .zone-service-action[href="#music-production"]').forEach((link) => {
   link.addEventListener("click", (event) => {
     event.preventDefault();
     const target = link.getAttribute("href");
