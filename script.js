@@ -232,30 +232,40 @@ shareNative?.addEventListener("click", async () => {
 });
 
 const downloadPortfolioQR = document.getElementById("downloadPortfolioQR");
-const portfolioQrImage = document.getElementById("portfolioQrImage");
-downloadPortfolioQR?.addEventListener("click", async () => {
-  const qrUrl = portfolioQrImage?.src;
-  if (!qrUrl) {
-    if (shareStatus) shareStatus.textContent = "The QR code is not available yet. Please try again.";
+downloadPortfolioQR?.addEventListener("click", () => {
+  if (typeof QRCode === "undefined") {
+    if (shareStatus) shareStatus.textContent = "QR generator is still loading. Please try again in a moment.";
     return;
   }
   downloadPortfolioQR.disabled = true;
   downloadPortfolioQR.textContent = "Preparing QR Code...";
   try {
-    const response = await fetch(qrUrl, { mode: "cors" });
-    if (!response.ok) throw new Error("QR image could not be downloaded");
-    const blob = await response.blob();
-    const objectUrl = URL.createObjectURL(blob);
+    const qrContainer = document.createElement("div");
+    qrContainer.style.position = "fixed";
+    qrContainer.style.left = "-9999px";
+    qrContainer.style.top = "0";
+    document.body.appendChild(qrContainer);
+    new QRCode(qrContainer, {
+      text: shareUrl,
+      width: 800,
+      height: 800,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+    const qrCanvas = qrContainer.querySelector("canvas");
+    if (!qrCanvas) throw new Error("QR canvas was not created");
     const downloadLink = document.createElement("a");
-    downloadLink.href = objectUrl;
+    downloadLink.href = qrCanvas.toDataURL("image/png");
     downloadLink.download = "Mark-William-Portfolio-QR.png";
     document.body.appendChild(downloadLink);
     downloadLink.click();
     downloadLink.remove();
-    URL.revokeObjectURL(objectUrl);
+    qrContainer.remove();
     if (shareStatus) shareStatus.textContent = "Your portfolio QR code has been downloaded.";
   } catch (error) {
-    if (shareStatus) shareStatus.textContent = "Automatic download was blocked. Open the high-resolution QR code above, then right-click and choose Save image as.";
+    console.error("QR download failed:", error);
+    if (shareStatus) shareStatus.textContent = "The QR code could not be generated. Please refresh the page and try again.";
   } finally {
     downloadPortfolioQR.disabled = false;
     downloadPortfolioQR.textContent = "Download QR Code";
