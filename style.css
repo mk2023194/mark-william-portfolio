@@ -352,3 +352,31 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .share-copy{background:linear-gradient(110deg,#ffcf24,#e9a600);color:#090909;border-color:#ffcf24}
 .share-status{min-height:18px;margin-top:12px;color:#e9cf78;font-size:11px;line-height:1.5}
 @media(max-width:460px){.share-panel{padding:27px 18px 20px}.share-actions{grid-template-columns:1fr}.share-qr-wrap img{width:175px;height:175px}}
+
+
+/* Premium cinematic motion graphics: restrained gold light, typography and reveals */
+.hero { isolation:isolate; }
+.hero-copy .eyebrow { animation:heroFadeUp .7s ease both; }
+.hero-copy h1 { animation:heroFadeUp .85s .08s ease both; }
+.hero-copy h2 { animation:heroFadeUp .85s .16s ease both; }
+.hero-copy .hero-description { animation:heroFadeUp .9s .24s ease both; }
+.hero-copy .hero-tagline { animation:heroFadeUp .9s .32s ease both; }
+.hero-copy .hero-actions { animation:heroFadeUp .9s .4s ease both; }
+.hero-art { isolation:isolate; }
+.hero-art::before,.hero-art::after { content:"";position:absolute;pointer-events:none;z-index:2;border-radius:50%; }
+.hero-art::before { width:68%;aspect-ratio:1;right:8%;top:7%;border:1px solid rgba(212,175,55,.35);box-shadow:0 0 28px rgba(212,175,55,.12),inset 0 0 28px rgba(212,175,55,.08);animation:goldOrbit 18s linear infinite; }
+.hero-art::after { width:9px;height:9px;right:19%;top:19%;background:#f5d778;box-shadow:0 0 12px 4px rgba(212,175,55,.48),0 0 32px rgba(212,175,55,.24);animation:goldPulse 3.2s ease-in-out infinite; }
+.hero-person { animation:portraitRise 1.1s .12s ease both; }
+.motion-reveal { opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:var(--motion-delay,0ms); }
+.motion-reveal.motion-visible { opacity:1;transform:translateY(0); }
+.project-card,.zone-service,.stat-card,.about-highlight { transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease,background-color .28s ease; }
+.project-card:hover,.zone-service:hover,.about-highlight:hover { transform:translateY(-5px);border-color:rgba(212,175,55,.68);box-shadow:0 12px 32px rgba(212,175,55,.10); }
+.stat-card:hover { transform:translateY(-3px);box-shadow:0 8px 24px rgba(212,175,55,.09); }
+.button { transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease,border-color .25s ease; }
+.button:hover { transform:translateY(-2px);box-shadow:0 7px 22px rgba(212,175,55,.18); }
+@keyframes heroFadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+@keyframes portraitRise { from{opacity:0;transform:translateY(16px) scale(.985)} to{opacity:1;transform:translateY(0) scale(1)} }
+@keyframes goldOrbit { to{transform:rotate(360deg)} }
+@keyframes goldPulse { 0%,100%{opacity:.55;transform:scale(.8)} 50%{opacity:1;transform:scale(1.18)} }
+@media(max-width:760px){.hero-art::before{width:62%;right:12%;top:10%}.hero-art::after{right:22%;top:22%}.motion-reveal{transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.hero-copy .eyebrow,.hero-copy h1,.hero-copy h2,.hero-copy .hero-description,.hero-copy .hero-tagline,.hero-copy .hero-actions,.hero-person,.hero-art::before,.hero-art::after{animation:none!important}.motion-reveal{opacity:1;transform:none;transition:none}}
