@@ -271,3 +271,16 @@ downloadPortfolioQR?.addEventListener("click", () => {
     downloadPortfolioQR.textContent = "Download QR Code";
   }
 });
+
+
+// Subtle cinematic motion: reveal content as it enters view.
+(() => {
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) return;
+  const items = document.querySelectorAll('.about-highlight, .skill-group, .project-card, .zone-service, .testimonial-card, .stat-card, .about-image-wrap');
+  items.forEach((item, index) => { item.classList.add('motion-reveal'); item.style.setProperty('--motion-delay', ((index % 4) * 75) + 'ms'); });
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('motion-visible'); observer.unobserve(entry.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+  items.forEach((item) => revealObserver.observe(item));
+})();
